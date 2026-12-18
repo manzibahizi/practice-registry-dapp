@@ -1,0 +1,12 @@
+{
+  "name": "practice-registry-dapp",
+  "version": "1.0.0",
+  "description": "PracticeRegistry contract and a one-page web app (docs/)",
+  "scripts": { "test": "hardhat test" },
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.0"
+  }
+}

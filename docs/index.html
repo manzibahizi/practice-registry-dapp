@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice Registry</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Practice Registry</h1>
+    <p>Register the fingerprint of a file on the blockchain, then prove later that a file is the original.</p>
+  </header>
+
+  <main>
+    <div id="banner" class="banner hidden" role="alert"></div>
+
+    <section class="card" id="walletCard">
+      <h2>1. Wallet and network</h2>
+      <div class="row">
+        <button id="connectBtn">Connect wallet</button>
+        <button id="switchBtn" class="secondary hidden">Switch to Sepolia</button>
+      </div>
+      <dl>
+        <dt>Account</dt><dd id="accountOut">Not connected</dd>
+        <dt>Network</dt><dd id="networkOut">-</dd>
+        <dt>Role</dt><dd id="roleOut">-</dd>
+        <dt>Contract</dt><dd id="contractOut" class="mono">-</dd>
+      </dl>
+    </section>
+
+    <section class="card" id="issueCard">
+      <h2>2. Issue a record</h2>
+      <p class="hint">Choose a file. Its SHA-256 hash is computed in your browser; the file itself is not uploaded unless you tick the IPFS option. Only approved issuers can issue.</p>
+      <label for="issueFile">File</label>
+      <input type="file" id="issueFile">
+      <div class="hint">Hash: <span id="issueHash" class="mono">-</span></div>
+
+      <label for="manualCid">IPFS CID (optional)</label>
+      <input type="text" id="manualCid" placeholder="bafy... (leave empty if the file is not on IPFS)" autocomplete="off">
+      <label><input type="checkbox" id="ipfsToggle"> Upload the file to IPFS for me (Pinata)</label>
+      <div id="jwtRow" class="hidden">
+        <input type="password" id="pinataJwt" placeholder="Pinata JWT (kept only in this page, never saved)" autocomplete="off">
+      </div>
+
+      <div class="row" style="margin-top:14px"><button id="issueBtn">Issue record</button></div>
+      <div id="issueStatus" class="status hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="verifyCard">
+      <h2>3. Verify a file by record id</h2>
+      <p class="hint">Works without a wallet. Enter the record id and choose the file you want to check.</p>
+      <label for="verifyId">Record id</label>
+      <input type="number" id="verifyId" min="1" step="1" placeholder="1">
+      <label for="verifyFile">File to check</label>
+      <input type="file" id="verifyFile">
+      <div class="row" style="margin-top:14px"><button id="verifyBtn">Verify</button></div>
+      <div id="verifyStatus" class="status hidden" role="status" aria-live="polite"></div>
+    </section>
+
+    <section class="card" id="eventsCard">
+      <h2>4. Last 10 events</h2>
+      <div class="row"><button id="refreshBtn" class="secondary">Refresh</button></div>
+      <div id="eventsStatus" class="status hidden" role="status" aria-live="polite"></div>
+      <ul id="eventsList" class="events"></ul>
+    </section>
+  </main>
+
+  <footer>Built for the blockchain course. Contract and code: see the repository.</footer>
+
+  <script src="ethers.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
